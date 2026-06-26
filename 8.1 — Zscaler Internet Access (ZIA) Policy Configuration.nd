@@ -1,0 +1,271 @@
+## 🎯 Objective
+
+Configure **URL filtering**, **SSL inspection**, and **cloud firewall policies** in **Zscaler Internet Access (ZIA)** to enforce secure web and network access controls.
+
+---
+
+# 📋 Procedure
+
+## 🧭 Step 1: ZIA Admin Console Overview
+
+> **Purpose:** Understand ZIA navigation, policy structure, and deployment architecture.
+
+### 🔐 Login
+
+Access the admin portal:
+
+```text id="zia1"
+admin.zscaler.com
+```
+
+> Note: Tenant-specific URLs may apply depending on organization configuration.
+
+---
+
+### 📌 Key Navigation Menus
+
+* **Policy**
+
+  * URL & Cloud App Control
+  * Firewall
+
+* **Insights**
+
+  * Reports
+
+---
+
+### 🌐 Deployment Options
+
+ZIA traffic can be forwarded via:
+
+* On-premises:
+
+  * GRE tunnels
+  * IPsec tunnels
+
+* Remote users:
+
+  * Zscaler Client Connector (ZCC)
+
+---
+
+### 🏢 Subscription Verification
+
+Navigate to:
+
+```text id="zia2"
+Administration → Company Profile
+```
+
+* Verify enabled ZIA modules
+* Confirm licensing and feature availability
+
+---
+
+## 🚫 Step 2: Configure URL Filtering Policy
+
+> **Purpose:** Block access to malicious or high-risk web categories.
+
+### Create URL Filtering Rule
+
+Navigate to:
+
+```text id="zia3"
+Policy → URL & Cloud App Control → Add Rule
+```
+
+---
+
+### Rule Configuration
+
+* **Rule Name:** `Block Malicious Categories`
+
+---
+
+### Blocked Categories
+
+Select the following:
+
+* Malware Sites
+* Phishing
+* Botnets
+* Spyware / Adware
+
+---
+
+### Action Settings
+
+* **Action:** Block + Notify
+
+  * Displays block page to user
+
+---
+
+### Scope Configuration
+
+* Apply to:
+
+  * All users OR
+  * AD-synced user groups / departments
+
+---
+
+### Rule Order Enforcement
+
+> ⚠️ Important:
+
+* Block rules must be placed **above allow rules**
+* ZIA evaluates policies in **top-down order**
+
+---
+
+## 🔐 Step 3: Enable SSL Inspection
+
+> **Purpose:** Inspect encrypted HTTPS traffic for threats while maintaining compliance controls.
+
+### Configure SSL Inspection Rule
+
+Navigate to:
+
+```text id="zia4"
+Policy → SSL Inspection → Add Rule
+```
+
+---
+
+### ⚠️ Compliance Notice
+
+SSL inspection involves decrypting HTTPS traffic and requires:
+
+* Legal approval
+* HR approval
+* Compliance authorization
+
+---
+
+### SSL Exclusions
+
+Exclude the following categories:
+
+* Banking websites
+* Healthcare portals
+* Certificate-pinned applications
+
+---
+
+### Certificate Deployment
+
+* Deploy **Zscaler Root CA** to endpoints via:
+
+  * Group Policy (GPO)
+  * Mobile Device Management (MDM)
+
+> Ensures browser trust of SSL inspection certificates
+
+---
+
+### Validation Test
+
+* Access any HTTPS website
+* Verify certificate chain shows:
+
+  * Zscaler-issued certificate
+
+---
+
+## 🔥 Step 4: Cloud Firewall Rules
+
+> **Purpose:** Control outbound network traffic and enforce cloud-based firewall policies.
+
+### Create Firewall Rule
+
+Navigate to:
+
+```text id="zia5"
+Policy → Firewall → Add Firewall Filtering Rule
+```
+
+---
+
+### Rule Configuration
+
+#### 🚫 Block Outbound Traffic
+
+* Block TCP/UDP traffic to suspicious ports:
+
+  * 4444
+  * 8080 (non-standard usage contexts)
+
+---
+
+#### 🕵️ Threat-Based Blocking
+
+* Block:
+
+  * Tor exit nodes (automatically maintained by Zscaler)
+
+---
+
+#### ⚠️ DNS Monitoring
+
+* Alert on:
+
+  * Newly registered domains (< 30 days old)
+
+---
+
+#### 🛡️ Intrusion Prevention
+
+Enable:
+
+* Cloud IPS (Intrusion Prevention System)
+
+  * Mode: Alert + Block
+  * Coverage: Known attack signatures
+
+---
+
+# 📊 Best Practice Tips
+
+### 📌 Deploy Policy Changes Carefully
+
+* ZIA policies apply **instantly**
+* Always schedule changes in a maintenance window
+
+---
+
+### 📌 Use Policy Simulation
+
+* Validate rules before activation using:
+
+  * ZIA Policy Simulator
+
+---
+
+### 📌 Centralized Log Monitoring
+
+* Use NSS (Nanolog Streaming Service)
+* Forward logs to SIEM platforms:
+
+  * Splunk
+  * Sentinel
+  * QRadar
+
+---
+
+### 📌 Monitor Shadow IT
+
+* Review **Shadow IT reports**
+* Detect unauthorized SaaS usage across the organization
+
+---
+
+### 📌 Manage SSL Bypass Carefully
+
+* Review SSL inspection bypass list quarterly
+* Avoid broad category-based exclusions
+
+> Over-bypassing reduces security visibility
+
+---
